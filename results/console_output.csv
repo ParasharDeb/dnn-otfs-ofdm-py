@@ -1,0 +1,89 @@
+Section,Metric,Value,Unit,Details
+Environment,Python version,3.12.10,,
+Environment,Platform,win32,,
+Environment,NumPy version,2.5.5,,
+Environment,PyTorch version,2.15.0+cpu,,
+Environment,Matplotlib version,3.11.2,,
+Configuration,Total subcarriers,128,subcarriers,
+Configuration,Candidate OFDM allocations,"0; 8; 16; 24; 32; 40; 48; 56; 64; 72; 80; 88; 96; 104; 112; 120; 128",subcarriers,
+Configuration,Modulation,16-QAM,,
+Configuration,Weight a,1.00,,
+Configuration,Weight b,0.50,,
+Configuration,Weight g,0.50,,
+Configuration,Weight d,0.00,,
+Dataset,Status,Reused,,"1500 samples; created 2026-12-01 20:28:11"
+Pre-processing,Training samples,1051,samples,
+Pre-processing,Validation samples,224,samples,
+Pre-processing,Test samples,225,samples,
+Pre-processing,Feature count,39,features,
+Pre-processing,Class count,17,classes,
+Training,Device,PyTorch 2.15.0+cpu,,
+Training,Training duration,1.2,seconds,
+Training,Best validation loss,1.8909,,
+Training,Early stopping,Epoch 66,,"No validation improvement for 20 checks"
+Training,Model output,allocation_dnn.pt,,"Saved under results/models"
+Training history,Epoch 1,,"","Iteration 4; train loss 2.9555; validation loss 2.8165; validation metric 5.357; learning rate 1.00e-03"
+Training history,Epoch 5,,"","Iteration 20; train loss 2.5533; validation loss 2.5229; validation metric 33.036; learning rate 1.00e-03"
+Training history,Epoch 10,,"","Iteration 40; train loss 2.2404; validation loss 2.2369; validation metric 36.607; learning rate 1.00e-03"
+Training history,Epoch 15,,"","Iteration 60; train loss 2.0875; validation loss 2.0951; validation metric 38.839; learning rate 1.00e-03"
+Training history,Epoch 20,,"","Iteration 80; train loss 1.9836; validation loss 2.0273; validation metric 39.286; learning rate 1.00e-03"
+Training history,Epoch 25,,"","Iteration 100; train loss 1.8883; validation loss 1.9787; validation metric 40.179; learning rate 1.00e-03"
+Training history,Epoch 30,,"","Iteration 120; train loss 1.8248; validation loss 1.9503; validation metric 42.411; learning rate 1.00e-03"
+Training history,Epoch 35,,"","Iteration 140; train loss 1.7738; validation loss 1.9196; validation metric 42.857; learning rate 1.00e-03"
+Training history,Epoch 40,,"","Iteration 160; train loss 1.7112; validation loss 1.9060; validation metric 44.643; learning rate 1.00e-03"
+Training history,Epoch 45,,"","Iteration 180; train loss 1.7034; validation loss 1.8935; validation metric 45.089; learning rate 5.00e-04"
+Training history,Epoch 50,,"","Iteration 200; train loss 1.6437; validation loss 1.8955; validation metric 45.982; learning rate 5.00e-04"
+Training history,Epoch 55,,"","Iteration 220; train loss 1.6447; validation loss 1.8969; validation metric 45.089; learning rate 5.00e-04"
+Training history,Epoch 60,,"","Iteration 240; train loss 1.6229; validation loss 1.9066; validation metric 45.089; learning rate 5.00e-04"
+Training history,Epoch 65,,"","Iteration 260; train loss 1.6046; validation loss 1.9041; validation metric 45.089; learning rate 5.00e-04"
+Testing,Test samples evaluated,225,samples,"Held-out set; batch inference 0.96 ms total"
+Allocation accuracy,Exact match,48.89,percent,
+Allocation accuracy,Within +/-8 subcarriers,56.00,percent,
+Allocation accuracy,Within +/-16 subcarriers,58.67,percent,
+Allocation accuracy,Mean absolute error,33.78,subcarriers,
+Allocation accuracy,Root mean square error,55.86,subcarriers,
+Test-set rule comparison,optimal,0.7043,score,"100.00% of optimal; SE 3.586 bit/s/Hz; dSE +0.00%; BER 9.63e-02; Pd 0.599; dPd +0.000"
+Test-set rule comparison,dnn,0.6362,score,"90.34% of optimal; SE 3.596 bit/s/Hz; dSE +0.29%; BER 9.64e-02; Pd 0.463; dPd -0.136"
+Test-set rule comparison,allOTFS,0.6419,score,"91.14% of optimal; SE 3.384 bit/s/Hz; dSE -5.63%; BER 9.82e-02; Pd 0.564; dPd -0.035"
+Test-set rule comparison,allOFDM,0.3806,score,"54.04% of optimal; SE 3.657 bit/s/Hz; dSE +2.00%; BER 9.92e-02; Pd 0.000; dPd -0.599"
+Test-set rule comparison,half,0.5732,score,"81.40% of optimal; SE 3.494 bit/s/Hz; dSE -2.54%; BER 9.87e-02; Pd 0.445; dPd -0.154"
+Test-set rule comparison,bestFixed,0.6419,score,"91.14% of optimal; SE 3.384 bit/s/Hz; dSE -5.63%; BER 9.82e-02; Pd 0.564; dPd -0.035; N_OFDM=0 chosen on training set"
+Computation time,Timing test set size,50,samples,
+Computation time,Exhaustive search,1221.86,milliseconds per decision,"Median 1251.94 ms; 17 candidates"
+Computation time,TF channel build,94.74,milliseconds,
+Computation time,DNN total,2.029,milliseconds per decision,
+Computation time,Feature extraction,1.314,milliseconds,
+Computation time,Inference single sample,0.714,milliseconds,
+Computation time,Inference batched per sample,0.0043,milliseconds,
+Computation time,Speed-up,602.3,x,"Exhaustive search / DNN"
+Computation time,Labels reproduced from seeds,100.0,percent,
+Accuracy-time trade-off,Search step 8,1221.862,milliseconds,"17 candidates; 100.00% of optimal score"
+Accuracy-time trade-off,Search step 16,719.053,milliseconds,"9 candidates; 98.92% of optimal score"
+Accuracy-time trade-off,Search step 32,468.335,milliseconds,"5 candidates; 97.51% of optimal score"
+Accuracy-time trade-off,Search step 64,351.735,milliseconds,"3 candidates; 96.11% of optimal score"
+Accuracy-time trade-off,DNN,2.029,milliseconds,"90.34% of optimal score"
+Accuracy-time trade-off,Best fixed (N_OFDM=0),,,"No timing value; 91.14% of optimal score"
+Figures,Output directory,results/plots,,
+Final demonstration,Test channel,20,channel,"SNR 20 dB; Doppler 1016 Hz; 50% moving paths; delay spread 34 ns; TDL-A"
+Final demonstration,Total subcarriers,128,subcarriers,
+Final demonstration,Ground truth OFDM allocation,0,subcarriers,
+Final demonstration,Ground truth OTFS allocation,128,subcarriers,
+Final demonstration,DNN OFDM allocation,0,subcarriers,
+Final demonstration,DNN OTFS allocation,128,subcarriers,
+Final demonstration,Allocation error,0,subcarriers,
+Final demonstration,Optimal score,0.2975,,
+Final demonstration,DNN score,0.2975,,
+Final demonstration,Optimal spectral efficiency,4.174,bit/s/Hz,
+Final demonstration,DNN spectral efficiency,4.174,bit/s/Hz,
+Final demonstration,Optimal BER,7.87e-03,,
+Final demonstration,DNN BER,7.87e-03,,
+Final demonstration,Optimal detection probability,0.025,,
+Final demonstration,DNN detection probability,0.025,,
+Final demonstration,Exhaustive search inference time,1598.65,milliseconds,
+Final demonstration,DNN inference time,2.396,milliseconds,"Features + inference"
+Final summary,Exact match accuracy,48.9,percent,
+Final summary,Within +/-8 accuracy,56.0,percent,
+Final summary,DNN score relative to optimal,90.34,percent,
+Final summary,Best fixed score relative to optimal,91.14,percent,
+Final summary,Mean speed-up,602,x,
+Output,Results directory,results,,"All outputs saved"

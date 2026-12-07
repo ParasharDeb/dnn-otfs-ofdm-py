@@ -1,0 +1,108 @@
+Python 3.12.10 (win32)
+  numpy      : 2.5.5
+  torch      : 2.15.0+cpu
+  matplotlib : 3.11.2
+
+Total subcarriers: 128 | candidates N_OFDM = [0, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128] | 16-QAM | weights a=1.00 b=0.50 g=0.50 d=0.00
+
+
+=== Stage 2: dataset ===
+Reusing C:\Users\parashar\OneDrive\Desktop\projects\DNN-OTFS-OFDM-python\results\data\dataset.npz (1500 samples, created 2026-12-01 20:28:11).
+
+=== Stage 3: pre-processing ===
+  Split: 1051 train / 224 val / 225 test, 39 features, 17 classes.
+
+=== Stage 4: DNN training ===
+Training classification DNN (PyTorch 2.15.0+cpu), 39 features -> 17 classes, 1051 training samples...
+  Epoch    Iter  TrainLoss    ValLoss  ValMetric        LR
+      1       4     2.9555     2.8165      5.357  1.00e-03
+      5      20     2.5533     2.5229     33.036  1.00e-03
+     10      40     2.2404     2.2369     36.607  1.00e-03
+     15      60     2.0875     2.0951     38.839  1.00e-03
+     20      80     1.9836     2.0273     39.286  1.00e-03
+     25     100     1.8883     1.9787     40.179  1.00e-03
+     30     120     1.8248     1.9503     42.411  1.00e-03
+     35     140     1.7738     1.9196     42.857  1.00e-03
+     40     160     1.7112     1.9060     44.643  1.00e-03
+     45     180     1.7034     1.8935     45.089  5.00e-04
+     50     200     1.6437     1.8955     45.982  5.00e-04
+     55     220     1.6447     1.8969     45.089  5.00e-04
+     60     240     1.6229     1.9066     45.089  5.00e-04
+     65     260     1.6046     1.9041     45.089  5.00e-04
+  Early stopping at epoch 66 (no validation improvement for 20 checks).
+Training finished in 1.2 s (best validation loss 1.8909).
+Saved trained model to C:\Users\parashar\OneDrive\Desktop\projects\DNN-OTFS-OFDM-python\results\models\allocation_dnn.pt
+
+=== Stage 5: testing ===
+Tested DNN on 225 held-out samples (batch inference 0.96 ms total).
+
+=================== TEST-SET RESULTS (225 samples) ===================
+Allocation accuracy (DNN vs exhaustive search):
+  exact match            :  48.89 %
+  within +-8 subcarriers :  56.00 %
+  within +-16 subcarriers:  58.67 %
+  MAE / RMSE             : 33.78 / 55.86 subcarriers
+
+Rule          Score    %ofOpt        SE     dSE%        BER      Pd      dPd
+optimal      0.7043   100.00%     3.586   +0.00%   9.63e-02   0.599   +0.000
+dnn          0.6362    90.34%     3.596   +0.29%   9.64e-02   0.463   -0.136
+allOTFS      0.6419    91.14%     3.384   -5.63%   9.82e-02   0.564   -0.035
+allOFDM      0.3806    54.04%     3.657   +2.00%   9.92e-02   0.000   -0.599
+half         0.5732    81.40%     3.494   -2.54%   9.87e-02   0.445   -0.154
+bestFixed    0.6419    91.14%     3.384   -5.63%   9.82e-02   0.564   -0.035
+(bestFixed = N_OFDM 0, chosen on the training set)
+=====================================================================
+
+=== Stage 6: computation time ===
+Timing exhaustive search vs DNN on 50 test samples...
+
+=================== COMPUTATION TIME (per decision) ===================
+  Exhaustive search (17 candidates):  1221.86 ms  (median 1251.94 ms)
+      of which TF channel build    :    94.74 ms
+  DNN total                        :    2.029 ms
+      feature extraction           :    1.314 ms
+      inference (single sample)    :    0.714 ms
+      inference (batched, /sample) :   0.0043 ms
+  Speed-up (exhaustive / DNN)      :    602.3 x
+  Labels reproduced from seeds     :    100.0 %
+  Accuracy / time trade-off:
+    Search, step 8 (17 cand.)           1221.862 ms   100.00 % of optimal score
+    Search, step 16 (9 cand.)            719.053 ms    98.92 % of optimal score
+    Search, step 32 (5 cand.)            468.335 ms    97.51 % of optimal score
+    Search, step 64 (3 cand.)            351.735 ms    96.11 % of optimal score
+    DNN                                    2.029 ms    90.34 % of optimal score
+    Best fixed (N_OFDM=0)                    nan ms    91.14 % of optimal score
+=========================================================================
+
+=== Stage 7: figures ===
+Saved figures to C:\Users\parashar\OneDrive\Desktop\projects\DNN-OTFS-OFDM-python\results\plots
+
+======================== FINAL DEMONSTRATION ========================
+Test channel #20: SNR 20 dB, f_D 1016 Hz (50% moving paths), DS 34 ns, TDL-A
+Total subcarriers: 128
+
+Ground truth allocation (exhaustive search):
+  OFDM = 0
+  OTFS = 128
+
+DNN prediction:
+  OFDM = 0
+  OTFS = 128
+
+Allocation error: 0 subcarriers
+
+Performance           optimal      DNN
+  score               0.2975    0.2975
+  SE (bit/s/Hz)        4.174     4.174
+  BER               7.87e-03  7.87e-03
+  Pd (sensing)         0.025     0.025
+
+Inference time:
+  Exhaustive search = 1598.65 ms
+  DNN               = 2.396 ms  (features + inference)
+
+Test-set summary: exact match 48.9 %, within +-8: 56.0 %, DNN reaches 90.34 % of the optimal score
+(best fixed split reaches 91.14 %), mean speed-up 602x.
+=====================================================================
+
+All outputs saved in: C:\Users\parashar\OneDrive\Desktop\projects\DNN-OTFS-OFDM-python\results
